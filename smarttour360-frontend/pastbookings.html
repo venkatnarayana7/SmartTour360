@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartTour360 | Past Trips</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2bee2b",
+                "primary-dark": "#1a8f1a",
+                "background-white": "#ffffff",
+                "text-dark": "#0a1a0f",
+                "soft-gray": "#f8faf8",
+              },
+              fontFamily: {
+                "sans": ["Plus Jakarta Sans", "sans-serif"],
+                "display": ["Space Grotesk", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+              boxShadow: {
+                'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -3px rgba(0, 0, 0, 0.03)',
+                'brutal-3d': '4px 4px 0px 0px #1a8f1a',
+                'brutal-3d-hover': '2px 2px 0px 0px #1a8f1a',
+              }
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                background-color: #ffffff;
+                color: #0a1a0f;
+            }
+        }
+        .brutal-3d-button {
+            background-color: #2bee2b;
+            border: 2px solid #1a8f1a;
+            box-shadow: 4px 4px 0px 0px #1a8f1a;
+            transition: all 0.1s ease-in-out;
+        }
+        .brutal-3d-button:active {
+            box-shadow: 0px 0px 0px 0px #1a8f1a;
+            transform: translate(4px, 4px);
+        }
+        .nav-link-active {
+            background-color: #f0fdf0;
+            border-left: 4px solid #2bee2b;
+            color: #1a8f1a;
+        }
+        .booking-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .booking-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+        }
+        .desaturated-img {
+            filter: grayscale(40%) contrast(90%);
+        }
+    </style>
+</head>
+<body class="bg-background-white text-text-dark">
+<nav class="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 py-4 md:px-12 backdrop-blur-md bg-white/80 border-b border-gray-100">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons font-bold">explore</span>
+</div>
+<span class="text-xl font-display font-bold tracking-tighter uppercase">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<div class="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-widest">
+<a class="hover:text-primary-dark transition-colors" href="#">Heritage</a>
+<a class="hover:text-primary-dark transition-colors" href="#">Expeditions</a>
+<a class="hover:text-primary-dark transition-colors" href="#">Concierge</a>
+<a class="text-primary-dark border-b-2 border-primary" href="#">My Bookings</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-gray-400 uppercase tracking-tighter leading-none mb-1">Explorer</p>
+<p class="text-sm font-bold">Arjun Sharma</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-dark overflow-hidden bg-gray-100">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEyrgagwlHOGQtJkcOsT3fbLqL_nU-2HrfobntfYPTmKaHOQDOir5TYxFyY4XQS0MVQiX0F67v2S7yaz7KthVcaDSTl3dHiH1vWtcRMC1m_TLTt8zRFdzfrqh7vKv4FM_jepOF_sLm_jnjKRm6uPxqQISLN9X0aPy4wbk8XIO92XOjU3uiaoAhHXcjrAb7UR8b-0vegMQw57EebkTenQixFtwG5DC0gratxDzrI7PwnFhv6QK3sN55hhnDO9ghf4Gl9QCgBoUaY60"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="pt-24 min-h-screen max-w-7xl mx-auto px-6 md:px-12 flex gap-12">
+<aside class="w-64 hidden md:block shrink-0">
+<div class="sticky top-32 space-y-2">
+<h3 class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-6">Booking Management</h3>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 hover:bg-gray-50 font-bold transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">upcoming</span>
+                Upcoming
+                <span class="ml-auto bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full font-bold">03</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg nav-link-active font-bold transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                Past Trips
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 hover:bg-gray-50 font-bold transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+                Cancelled
+            </a>
+<div class="pt-10">
+<div class="p-6 bg-soft-gray rounded-2xl border border-gray-100">
+<span class="material-symbols-outlined text-primary-dark mb-4 text-3xl">auto_awesome</span>
+<p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Memory Bank</p>
+<p class="text-sm font-bold text-text-dark">All your past experiences are summarized by our AI.</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 pb-20">
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-gray-400"></span>
+<span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Journey History</span>
+</div>
+<h1 class="text-4xl font-display font-black uppercase tracking-tighter">My <span class="text-primary-dark italic">Past Journeys</span></h1>
+</div>
+<div class="flex items-center gap-4 text-sm font-bold">
+<span class="text-gray-400">Completed Trips: <span class="text-text-dark">09</span></span>
+<div class="h-4 w-[1px] bg-gray-200"></div>
+<span class="text-gray-400">Total KM: <span class="text-primary-dark">4,280</span></span>
+</div>
+</header>
+<div class="space-y-6">
+<div class="booking-card bg-white rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-soft">
+<div class="md:w-64 h-48 md:h-auto relative overflow-hidden shrink-0">
+<img alt="Old Varanasi Ghats" class="w-full h-full object-cover desaturated-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHGptGTIAUC6TFvgyXnHQRogFc-5NPjGgIP2K0lx2AXdom-35vdpY-FPBdi_-7LMUGg0f5Ufp3RA5vu0nrFogep8rUz62JqCBzH75wbKEE9E92uN4M2AWa4uDw317lEIh1D5VEZR9tv6zu60T-7oQltfPKPIOA7i0S8DBv4JuKP4yhocFSf4vo7jPCDRO2pGAoZIxH3NgvEFOftSyB4PtLQ1J_tC2JgxVXoRxq5MgoDu3sgspsF9ia_-DI94P5ybqo6f20GJQw_a4"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<span class="text-[10px] font-black uppercase tracking-widest text-text-dark">Completed</span>
+</div>
+</div>
+<div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="text-2xl font-black uppercase tracking-tighter mb-1">Varanasi Spiritual Expedition</h3>
+<p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Sept 12 - Sept 18, 2024</p>
+</div>
+<div class="flex items-center gap-1 text-primary-dark">
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star_half</span>
+</div>
+</div>
+<div class="bg-soft-gray p-4 rounded-xl border border-gray-100 mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[18px] text-primary-dark">psychology</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-primary-dark">AI-Generated Memory</span>
+</div>
+<p class="text-sm text-gray-600 leading-relaxed">A transformative journey through the ancient ghats. Key highlights included the sunrise boat ride and the evening Aarti ceremony. You noted the local cuisine as a "sensory overload" and praised the logistics as seamless.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 border-t border-gray-50 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total Cost</span>
+<span class="font-bold">₹42,500</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-3 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-primary-dark transition-colors flex items-center gap-2">
+<span class="material-icons text-sm">download</span>
+                                Invoice
+                            </button>
+<button class="brutal-3d-button px-8 py-3 rounded-lg font-black uppercase tracking-widest text-xs flex items-center gap-2">
+                                Rate Experience
+                                <span class="material-icons text-sm">reviews</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="booking-card bg-white rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-soft">
+<div class="md:w-64 h-48 md:h-auto relative overflow-hidden shrink-0">
+<img alt="Ladakh Mountains" class="w-full h-full object-cover desaturated-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcv1R-iIYWomG0ZAoOHS2LbJkYuSjIEqjlkBAzPdPMMUZYLoS7jAYE1V8UNXQHAhf41h12yQMjFvKBEOGfXGxB1yUYpBhLiIqNHsRU_LHgIF3ujZ1e1fMFGls8UkHcY6GHtBtoQ-RaAvAVirhW84mQYPzMsMN5cf1BxXdzTlo-kU6yc-P8zKwHOLT76x6TcMHPMWD0K1Jnj9cZ97M7y17aG-2BVhH8OI0teiZ9KLp5CVYozDYxWdRipdIC8l0K3vbL-Dq7qqhLHHI"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<span class="text-[10px] font-black uppercase tracking-widest text-text-dark">Completed</span>
+</div>
+</div>
+<div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="text-2xl font-black uppercase tracking-tighter mb-1">Leh-Ladakh Sky Adventure</h3>
+<p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Aug 05 - Aug 15, 2024</p>
+</div>
+<div class="flex items-center gap-1 text-primary-dark">
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+</div>
+</div>
+<div class="bg-soft-gray p-4 rounded-xl border border-gray-100 mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[18px] text-primary-dark">psychology</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-primary-dark">AI-Generated Memory</span>
+</div>
+<p class="text-sm text-gray-600 leading-relaxed">High-altitude exploration focused on sustainability. You visited 4 monasteries and maintained a perfect eco-score. The Pangong Lake stay was your favorite segment, where you recorded the highest oxygen levels of the trip.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 border-t border-gray-50 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total Cost</span>
+<span class="font-bold">₹88,900</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-3 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-primary-dark transition-colors flex items-center gap-2">
+<span class="material-icons text-sm">download</span>
+                                Invoice
+                            </button>
+<button class="brutal-3d-button px-8 py-3 rounded-lg font-black uppercase tracking-widest text-xs flex items-center gap-2">
+                                Rate Experience
+                                <span class="material-icons text-sm">reviews</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="booking-card bg-white rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-soft">
+<div class="md:w-64 h-48 md:h-auto relative overflow-hidden shrink-0">
+<img alt="Goa Beachside" class="w-full h-full object-cover desaturated-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm-xLBnC4mkWaSrR5EiPtjXxNT-F8ku7c_eQuDW5IqymZGZc6fG6m27TRe_ZeX6njYtk40nHuPlyOVuIKdq3w_hXzc_Lq3j67KNU9i_I5G3ziU-4fzhgs6759pUD26pUIazICEg5X3m5XfHL949PbIbs7rO7dZbzLgwq9uqPBOV_cpOaue2VdkgWFNkPchgMmwRgKZK8CjuRZgelVRUPZ8REs67TjFtDDgeg2JoARZlLD5mSO0ZKnvz4YaeMswtlnetjg4G40jFBE"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<span class="text-[10px] font-black uppercase tracking-widest text-text-dark">Completed</span>
+</div>
+</div>
+<div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="text-2xl font-black uppercase tracking-tighter mb-1">South Goa Heritage Trail</h3>
+<p class="text-sm font-bold text-gray-400 uppercase tracking-widest">June 20 - June 24, 2024</p>
+</div>
+<div class="flex items-center gap-1 text-primary-dark">
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm">star</span>
+<span class="material-icons text-sm text-gray-200">star</span>
+</div>
+</div>
+<div class="bg-soft-gray p-4 rounded-xl border border-gray-100 mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[18px] text-primary-dark">psychology</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-primary-dark">AI-Generated Memory</span>
+</div>
+<p class="text-sm text-gray-600 leading-relaxed">Relaxed pace focusing on Portuguese architecture. Weather conditions were humid but manageable. The personalized concierge recommendation for the hidden lagoon was the trip's standout moment.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 border-t border-gray-50 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total Cost</span>
+<span class="font-bold">₹35,200</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-3 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-primary-dark transition-colors flex items-center gap-2">
+<span class="material-icons text-sm">download</span>
+                                Invoice
+                            </button>
+<button class="brutal-3d-button px-8 py-3 rounded-lg font-black uppercase tracking-widest text-xs flex items-center gap-2">
+                                Rate Experience
+                                <span class="material-icons text-sm">reviews</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<a class="fixed bottom-8 right-8 z-[100] w-14 h-14 bg-primary text-text-dark flex items-center justify-center border-2 border-primary-dark shadow-[4px_4px_0px_0px_#1a8f1a] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1a8f1a] transition-all" href="#">
+<span class="material-icons text-2xl">arrow_upward</span>
+</a>
+<footer class="bg-soft-gray border-t border-gray-100 py-12 px-6 text-center">
+<div class="flex items-center justify-center gap-2 mb-6">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons text-sm font-bold">explore</span>
+</div>
+<span class="text-lg font-display font-bold tracking-tighter uppercase text-text-dark">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<p class="text-gray-400 text-xs font-bold uppercase tracking-widest">© 2024 SmartTour360 India. All journeys secured by Ethical AI.</p>
+</footer>
+
+</body></html>

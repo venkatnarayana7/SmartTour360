@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartTour360 | Sanctuary of Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2bee2b",
+                "primary-dark": "#1a8f1a",
+                "background-white": "#ffffff",
+                "text-dark": "#0a1a0f",
+              },
+              fontFamily: {
+                "display": ["Space Grotesk"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+              boxShadow: {
+                'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -3px rgba(0, 0, 0, 0.03)',
+                'brutal-3d': '4px 4px 0px 0px #1a8f1a',
+                'brutal-3d-hover': '2px 2px 0px 0px #1a8f1a',
+              }
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Space Grotesk', sans-serif;
+                background-color: #ffffff;
+                color: #0a1a0f;
+                scroll-behavior: smooth;
+            }
+        }
+        .white-panel {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.07);
+        }
+        .brutal-3d-button {
+            background-color: #2bee2b;
+            border: 2px solid #1a8f1a;
+            box-shadow: 4px 4px 0px 0px #1a8f1a;
+            transition: all 0.1s ease-in-out;
+        }
+        .brutal-3d-button:active {
+            box-shadow: 0px 0px 0px 0px #1a8f1a;
+            transform: translate(4px, 4px);
+        }
+        .bento-cell-light {
+            background: #fcfdfc;
+            border: 1px solid #e5e9e5;
+            transition: all 0.2s ease;
+        }
+        .bento-cell-light:focus-within {
+            border-color: #2bee2b;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(43, 238, 43, 0.1);
+        }
+        .hero-gradient-light {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.95) 100%);
+        }
+        .custom-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: none;
+        }
+        .overlay-gradient-clean {
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-white text-text-dark font-display">
+<nav class="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 py-4 md:px-12 backdrop-blur-md bg-white/80 border-b border-gray-100">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons font-bold">explore</span>
+</div>
+<span class="text-xl font-bold tracking-tighter uppercase">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<div class="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-widest">
+<a class="hover:text-primary-dark transition-colors" href="#">Heritage</a>
+<a class="hover:text-primary-dark transition-colors" href="#trending-destinations">Destinations</a>
+<a class="hover:text-primary-dark transition-colors" href="#exclusive-deals">Offers</a>
+<a class="hover:text-primary-dark transition-colors" href="#about-us">About Us</a>
+<a class="hover:text-primary-dark transition-colors" href="support.html">Support</a>
+</div>
+<div class="flex items-center gap-4">
+<a href="index.html" class="px-5 py-2 text-sm font-bold uppercase border-2 border-text-dark rounded hover:bg-text-dark hover:text-white transition-all inline-block">Sign In</a>
+<div class="md:hidden">
+<span class="material-icons">menu</span>
+</div>
+</div>
+</nav>
+<div class="relative min-h-[90vh] w-full overflow-hidden flex flex-col pt-20">
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic aerial view of Jaipur Rajasthan ancient forts" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcv1R-iIYWomG0ZAoOHS2LbJkYuSjIEqjlkBAzPdPMMUZYLoS7jAYE1V8UNXQHAhf41h12yQMjFvKBEOGfXGxB1yUYpBhLiIqNHsRU_LHgIF3ujZ1e1fMFGls8UkHcY6GHtBtoQ-RaAvAVirhW84mQYPzMsMN5cf1BxXdzTlo-kU6yc-P8zKwHOLT76x6TcMHPMWD0K1Jnj9cZ97M7y17aG-2BVhH8OI0teiZ9KLp5CVYozDYxWdRipdIC8l0K3vbL-Dq7qqhLHHI"/>
+<div class="absolute inset-0 hero-gradient-light"></div>
+</div>
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 md:px-6 pb-20">
+<div class="text-center mb-10 max-w-4xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-primary-dark text-xs font-bold uppercase tracking-widest mb-6">
+<span class="material-icons text-sm">verified_user</span>
+                    Next-Gen Indian Tourism
+                </div>
+<h1 class="text-5xl md:text-8xl font-black uppercase leading-none tracking-tighter mb-4 text-text-dark">
+                    Sanctuary of <br/>
+<span class="text-primary-dark">Discovery</span>
+</h1>
+<p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-medium">
+                    Experience India's heritage through the lens of tomorrow. AI-powered itineraries, seamless transit, and exclusive access.
+                </p>
+</div>
+<div class="w-full max-w-5xl white-panel rounded-xl p-4 md:p-6 shadow-soft">
+<div class="flex gap-2 mb-4">
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-text-dark font-bold rounded-lg text-xs uppercase transition-all shadow-sm">
+<span class="material-icons text-sm">flight</span> Flight
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-gray-50 hover:bg-gray-100 text-gray-600 font-bold rounded-lg text-xs uppercase transition-all border border-gray-200">
+<span class="material-icons text-sm">train</span> Train
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-gray-50 hover:bg-gray-100 text-gray-600 font-bold rounded-lg text-xs uppercase transition-all border border-gray-200">
+<span class="material-icons text-sm">directions_bus</span> Bus
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+<div class="md:col-span-3 bento-cell-light rounded-lg p-4 md:p-5 flex flex-col justify-center">
+<label class="text-[10px] uppercase tracking-widest text-primary-dark font-black mb-1">Origin</label>
+<div class="flex items-center gap-2">
+<span class="material-icons text-gray-400 text-sm">location_on</span>
+<input class="bg-transparent border-none p-0 text-lg font-bold placeholder:text-gray-300 focus:ring-0 w-full text-text-dark" placeholder="New Delhi (DEL)" type="text"/>
+</div>
+</div>
+<div class="hidden md:flex md:col-span-1 items-center justify-center -mx-4 z-20">
+<button class="w-10 h-10 rounded-full bg-white border border-gray-200 text-primary-dark hover:rotate-180 transition-transform duration-500 shadow-sm">
+<span class="material-icons text-lg">sync</span>
+</button>
+</div>
+<div class="md:col-span-3 bento-cell-light rounded-lg p-4 md:p-5 flex flex-col justify-center">
+<label class="text-[10px] uppercase tracking-widest text-primary-dark font-black mb-1">Destination</label>
+<div class="flex items-center gap-2">
+<span class="material-icons text-gray-400 text-sm">near_me</span>
+<input class="bg-transparent border-none p-0 text-lg font-bold placeholder:text-gray-300 focus:ring-0 w-full text-text-dark" placeholder="Udaipur (UDR)" type="text"/>
+</div>
+</div>
+<div class="md:col-span-3 bento-cell-light rounded-lg p-4 md:p-5 flex flex-col justify-center">
+<label class="text-[10px] uppercase tracking-widest text-primary-dark font-black mb-1">Departure</label>
+<div class="flex items-center gap-2">
+<span class="material-icons text-gray-400 text-sm">calendar_today</span>
+<input class="bg-transparent border-none p-0 text-lg font-bold placeholder:text-gray-300 focus:ring-0 w-full text-text-dark" placeholder="Oct 24, 2024" type="text"/>
+</div>
+</div>
+<div class="md:col-span-2 bento-cell-light rounded-lg p-4 md:p-5 flex flex-col justify-center relative cursor-pointer group">
+<label class="text-[10px] uppercase tracking-widest text-primary-dark font-black mb-1">Travelers</label>
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-2 flex-1 min-w-0">
+<span class="material-icons text-gray-400 text-sm shrink-0">person</span>
+<select class="custom-select bg-transparent border-none p-0 text-lg font-bold focus:ring-0 w-full text-text-dark cursor-pointer truncate">
+<option>01 Guest</option>
+<option>02 Guests</option>
+<option>04 Guests</option>
+<option>Group</option>
+</select>
+</div>
+<span class="material-icons text-gray-400 text-lg pointer-events-none shrink-0 ml-1">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-12 flex justify-center mt-6">
+<button class="brutal-3d-button group relative px-10 py-3.5 rounded-lg font-black uppercase tracking-widest text-base flex items-center justify-center gap-3">
+<span>Plan My Journey</span>
+<span class="material-icons group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<section class="py-24 px-6 md:px-12 bg-[#f9faf9]" id="exclusive-deals">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<div class="text-primary-dark font-black tracking-[0.2em] uppercase text-sm mb-4">Limited Time Offers</div>
+<h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none text-text-dark">
+                        Travel Smarter with <br/><span class="text-primary-dark">Exclusive Savings</span>
+</h2>
+</div>
+<div class="flex items-center gap-2 text-gray-400 font-bold uppercase text-xs tracking-widest border-b-2 border-gray-200 pb-1">
+                    Scroll to explore <span class="material-icons text-sm">east</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="white-panel p-8 relative flex flex-col h-full hover:-translate-y-1 transition-transform">
+<div class="absolute -top-3 -left-3 bg-text-dark text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest">FIRST-TRIP</div>
+<div class="mt-4 mb-6">
+<h3 class="text-3xl font-black uppercase mb-3 text-text-dark leading-tight">Flat ₹500 Off</h3>
+<p class="text-gray-500 font-medium leading-relaxed">Valid on your first flight or hotel booking. No minimum spend.</p>
+</div>
+<div class="mt-auto">
+<button class="brutal-3d-button w-full py-3 px-6 rounded font-black uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+<span>Copy Code</span>
+<span class="material-icons text-sm">content_copy</span>
+</button>
+</div>
+</div>
+<div class="white-panel p-8 relative flex flex-col h-full hover:-translate-y-1 transition-transform">
+<div class="absolute -top-3 -left-3 bg-text-dark text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest">UPI-SAVE</div>
+<div class="mt-4 mb-6">
+<h3 class="text-3xl font-black uppercase mb-3 text-text-dark leading-tight">Instant 5% Cashback</h3>
+<p class="text-gray-500 font-medium leading-relaxed">Pay via UPI and get instant credit to your SmartWallet. No convenience fees.</p>
+</div>
+<div class="mt-auto">
+<button class="brutal-3d-button w-full py-3 px-6 rounded font-black uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+<span>Copy Code</span>
+<span class="material-icons text-sm">content_copy</span>
+</button>
+</div>
+</div>
+<div class="white-panel p-8 relative flex flex-col h-full hover:-translate-y-1 transition-transform">
+<div class="absolute -top-3 -left-3 bg-text-dark text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest">SAFE-STAY</div>
+<div class="mt-4 mb-6">
+<h3 class="text-3xl font-black uppercase mb-3 text-text-dark leading-tight">15% Off Verified Hotels</h3>
+<p class="text-gray-500 font-medium leading-relaxed">Exclusive discounts on Green Flag safety-rated accommodations.</p>
+</div>
+<div class="mt-auto">
+<button class="brutal-3d-button w-full py-3 px-6 rounded font-black uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+<span>Copy Code</span>
+<span class="material-icons text-sm">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 md:px-12 bg-white" id="trending-destinations">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none text-text-dark mb-4">
+                    India’s Most <span class="text-primary-dark">Loved Escapes</span>
+</h2>
+<p class="text-lg text-gray-500 font-medium uppercase tracking-widest">Handpicked journeys with verified safety flags.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl group">
+<img alt="Ayodhya Heritage" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8UtIld7-dVlmut9feA6fVPcx4XxjexPO5XJvezaHbTtVE1fXMjbXN4fseCEsukiZFxjdYLQIbCxQuPf690O4sesMZtklYRiO92425yk-cmGU0aNYB9o3sDPjxNy7A0purOdx1FaJytKEwb68R4L0-JCUiehd7SRvzlO0aP_YQxTwV_uxKPb3MPIv1HLoc1FO8r_tQcTujYaxfAeupfYRnTOx8JKe6I4kLlK53P1sme1QEXxxZeIoBy9ZyjVz3eJgZekSgK2nsHvk"/>
+<div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 shadow-lg z-20">
+<span class="material-icons text-xs">verified</span> Green Flag
+                    </div>
+<div class="absolute inset-x-0 bottom-0 overlay-gradient-clean p-8 pt-24 z-10">
+<h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">Ayodhya</h3>
+<p class="text-primary font-bold text-sm">Starting from ₹4,599</p>
+</div>
+</div>
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl group">
+<img alt="Ladakh Mountains" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW1RzLA8tVGBzDA-OgKeSLDFUuIttUTisj1OBfcJUQMsd7hW3B7NXtpTnm24dHa0PBzrC1OmtTcsxStPF8YLug87RgdCGT0xP9jVhwZnNDdtsAduf6z2vH72TPNvuZkDgLKoT3ztx5VctUDs3M_OpgJZRu5FHw5h6Por3B_IyeVdR6shmY748-_ZK_WuYdTos3mzy8xX0xPHHnXuUOO-sPryTzUPJOIRR7d_LZlVav9nsRyQxhFkMGsI6Q5aJQQfJ3svpfFP8TwQE"/>
+<div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 shadow-lg z-20">
+<span class="material-icons text-xs">verified</span> Green Flag
+                    </div>
+<div class="absolute inset-x-0 bottom-0 overlay-gradient-clean p-8 pt-24 z-10">
+<h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">Ladakh</h3>
+<p class="text-primary font-bold text-sm">Starting from ₹12,999</p>
+</div>
+</div>
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl group">
+<img alt="Goa Beaches" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa05nNJcZ62ljkblHa6o6OKicX1sEM-52UpCbbzw7VkLvfE6pXor74aDN0CPh8bLYl7Nuvk0A-eIGAXtJl5vIM36HXhqPVB50fFuZmvFAfGFuzqbYa6lYgCgLqYmcBZ8TeqIm8-_Jt0lL69obYTjkG-IqjL9TlyI7rRbe_FDz4Z-lM79A_SCYGID01Ze5SGiOGUpBzrrBac0pL_n4ZRrg3I-YHqoB1LtzIRKNf_BjtxvCrcDkc-eButGs5RM1Quh1KoQDdOA4fU40"/>
+<div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 shadow-lg z-20">
+<span class="material-icons text-xs">verified</span> Green Flag
+                    </div>
+<div class="absolute inset-x-0 bottom-0 overlay-gradient-clean p-8 pt-24 z-10">
+<h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">Goa</h3>
+<p class="text-primary font-bold text-sm">Starting from ₹3,499</p>
+</div>
+</div>
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl group">
+<img alt="Munnar Tea Gardens" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHIv1tHQ9GNgBetABxByRu0mwsYtV1IMmMgu1InwoaruxF1WfKI2MJTgkTPY2FSpaFkaKj3zaqr7fw8MB3zfC8JWw-5EA1JVuaNtLBlMu1brdi-mXbxWm9VCcT-6NlRlvvUjiMQl7gWKowA86MMu5fMFQ8qMB0d8LrKf4Qj1cNzowh1NcFPg9OH4IPkVmMvCQ5JeBISPCB8W4aQ3zXwRXnyFp8VKwoVndYq8WlgK6Wun7TB4rkpN3BLhdv1BJNSsfxAricpF2WN4A"/>
+<div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 shadow-lg z-20">
+<span class="material-icons text-xs">verified</span> Green Flag
+                    </div>
+<div class="absolute inset-x-0 bottom-0 overlay-gradient-clean p-8 pt-24 z-10">
+<h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">Munnar</h3>
+<p class="text-primary font-bold text-sm">Starting from ₹6,200</p>
+</div>
+</div>
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl group">
+<img alt="Varanasi Ghats" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjbFm9_4E8BL2p656wbtEEEfnj53wHKof__3Q8Da7RZ03oJLlMCLCkp72I221447iAlQySRmLU3_xPoagQlX_9T0aiGDmAo4fmmvytZuc5UvNbLnVLbGVvCJctpwVjTvoZ-nWmQEqTdUZxbRsVt_kZSZIK2k1xmdObAfW5esi-NudYDFzgaa_1NRous_ZRl_PoFiP_UE_xGv3iiZzuixn35Eio5MLgzrZQ4VSm9J3ncdXNJX3uNJELwQOAm-lBlKnyZ4HXyEsaC2Y"/>
+<div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 shadow-lg z-20">
+<span class="material-icons text-xs">verified</span> Green Flag
+                    </div>
+<div class="absolute inset-x-0 bottom-0 overlay-gradient-clean p-8 pt-24 z-10">
+<h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">Varanasi</h3>
+<p class="text-primary font-bold text-sm">Starting from ₹4,100</p>
+</div>
+</div>
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl group">
+<img alt="Jaipur City" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz9tWPwrvdb4OZCpnxqYPTW_4nqvdLzm8768FsMEsV9Ul_Mdz6l2mHEIwfprF0OE-gOMtIBxmyQKYcyzq7YHo8CR_hEcreDbonMyOcqvfUJu5Yw2e05xSbGV6H5vGfpkxG8FvNs0JuJR0xrqFGmTFi58-W6wqK8c757_Y93KxFtg8oklZSi7UdaV_DnaE3AeQwvz9afT8DlqZ0Y4S29ECQzR6lrmmgY8PTE_emdrUvgF273OCKV9VR0vaueycgDavDnNvFs-cOhE4"/>
+<div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 shadow-lg z-20">
+<span class="material-icons text-xs">verified</span> Green Flag
+                    </div>
+<div class="absolute inset-x-0 bottom-0 overlay-gradient-clean p-8 pt-24 z-10">
+<h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">Jaipur</h3>
+<p class="text-primary font-bold text-sm">Starting from ₹5,500</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center">
+<button class="px-12 py-4 border-2 border-emerald-600 text-emerald-600 font-black uppercase tracking-widest hover:bg-emerald-600 hover:text-white transition-all rounded-lg">
+                    Explore More
+                </button>
+</div>
+</div>
+</section>
+<section class="relative py-24 px-6 md:px-12 overflow-hidden bg-white" id="about-us">
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+<div class="max-w-4xl">
+<div class="text-primary-dark font-black tracking-[0.2em] uppercase text-sm mb-4">The New Standard</div>
+<h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-6 text-text-dark">
+                        SmartTour360: The Ethical AI &amp; <br/><span class="text-primary-dark italic">Blockchain Tourism Ecosystem.</span>
+</h2>
+<p class="text-xl text-gray-500 font-medium leading-relaxed max-w-3xl">
+                        We are moving beyond simple bookings. SmartTour360 leverages decentralized technology and real-time risk assessment to ensure every journey is safe, sustainable, and verified.
+                    </p>
+</div>
+<div class="flex items-center gap-4 bg-gray-50 border-2 border-primary-dark p-4 rounded-none relative group shadow-[6px_6px_0px_0px_rgba(26,143,26,0.1)]">
+<div class="absolute -top-3 -left-3 bg-primary-dark text-white px-2 py-0.5 text-[10px] font-black uppercase">Official</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Accredited by</span>
+<span class="text-xl font-black tracking-tight uppercase text-text-dark">IATA / TAAI</span>
+</div>
+<span class="material-icons text-4xl text-primary/60 group-hover:text-primary-dark transition-colors">verified</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="white-panel p-8 border-t-4 border-t-primary-dark group hover:bg-gray-50 transition-all shadow-soft">
+<div class="mb-8 flex items-center justify-between">
+<span class="material-symbols-outlined text-5xl text-primary-dark font-light">security</span>
+<span class="text-gray-100 text-4xl font-black">01</span>
+</div>
+<h3 class="text-2xl font-black uppercase mb-4 tracking-tight text-text-dark">Ethical AI Safety Flags</h3>
+<p class="text-gray-500 font-medium leading-relaxed">
+                        Our AI analysis module provides multi-factor risk assessments with color-coded safety flags (Green, Yellow, Red) based on real-time incident data, ensuring you never walk into the unknown.
+                    </p>
+</div>
+<div class="white-panel p-8 border-t-4 border-t-primary-dark group hover:bg-gray-50 transition-all shadow-soft">
+<div class="mb-8 flex items-center justify-between">
+<span class="material-symbols-outlined text-5xl text-primary-dark font-light">account_balance_wallet</span>
+<span class="text-gray-100 text-4xl font-black">02</span>
+</div>
+<h3 class="text-2xl font-black uppercase mb-4 tracking-tight text-text-dark">Blockchain Verification</h3>
+<p class="text-gray-500 font-medium leading-relaxed">
+                        Immutable transaction integrity. We use a blockchain layer to create tamper-proof safety logs and decentralized identity verification, putting data sovereignty back in your hands.
+                    </p>
+</div>
+<div class="white-panel p-8 border-t-4 border-t-primary-dark group hover:bg-gray-50 transition-all shadow-soft">
+<div class="mb-8 flex items-center justify-between">
+<span class="material-symbols-outlined text-5xl text-primary-dark font-light">hub</span>
+<span class="text-gray-100 text-4xl font-black">03</span>
+</div>
+<h3 class="text-2xl font-black uppercase mb-4 tracking-tight text-text-dark">Sustainability &amp; Mesh Resilience</h3>
+<p class="text-gray-500 font-medium leading-relaxed">
+                        Travel with a conscience. We calculate eco-impact scores for every trip and utilize decentralized mesh networks to keep you connected even in remote, low-infrastructure areas.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<a class="fixed bottom-8 right-8 z-[100] w-14 h-14 bg-primary text-text-dark flex items-center justify-center border-2 border-primary-dark shadow-[4px_4px_0px_0px_#1a8f1a] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1a8f1a] transition-all" href="#">
+<span class="material-icons text-2xl">arrow_upward</span>
+</a>
+<footer class="bg-gray-50 border-t border-gray-100 py-12 px-6 text-center">
+<div class="flex items-center justify-center gap-2 mb-6">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons text-sm font-bold">explore</span>
+</div>
+<span class="text-lg font-bold tracking-tighter uppercase text-text-dark">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<p class="text-gray-400 text-xs font-bold uppercase tracking-widest">© 2024 SmartTour360 India. All rights reserved.</p>
+</footer>
+
+</body></html>

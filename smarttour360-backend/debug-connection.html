@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body style="background: #102210; color: #2bee2b; font-family: monospace; padding: 20px;">
+    <h2>SmartTour360: System Connectivity Debugger</h2>
+    <div id="results">Testing connection to AI Analysis Module...</div>
+
+    <script>
+        async function testConnection() {
+            const results = document.getElementById('results');
+            try {
+                // Testing the specific API route defined in your patent objectives [cite: 23]
+                const response = await fetch('http://localhost:5000/api/safety/check?lat=31.25&lon=75.70', {
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    results.innerHTML = "✅ SUCCESS: Frontend is talking to Backend.<br>" + 
+                                       "AI Flag Received: " + data.display.indicator + "<br>" +
+                                       "Blockchain Hash: " + data.security.blockchain_hash.substring(0,10) + "...";
+                    results.style.color = "#2bee2b";
+                } else {
+                    results.innerHTML = "❌ ERROR: Server responded but with status " + response.status;
+                    results.style.color = "yellow";
+                }
+            } catch (err) {
+                results.innerHTML = "❌ CONNECTION FAILED: The backend at port 5000 is not responding.<br>" +
+                                   "Common fixes:<br>" +
+                                   "1. Is 'node server.js' currently running in CMD?<br>" +
+                                   "2. Is 'app.use(cors())' included in your server.js file?";
+                results.style.color = "red";
+            }
+        }
+        testConnection();
+    </script>
+</body>
+</html>

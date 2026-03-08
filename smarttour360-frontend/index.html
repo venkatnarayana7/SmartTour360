@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In | SmartTour360</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2bee2b",
+                "primary-dark": "#1a8f1a",
+                "background-white": "#ffffff",
+                "text-dark": "#0a1a0f",
+              },
+              fontFamily: {
+                "sans": ["Plus Jakarta Sans", "sans-serif"],
+              },
+              boxShadow: {
+                'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -3px rgba(0, 0, 0, 0.02)',
+                'brutal-3d': '4px 4px 0px 0px #1a8f1a',
+                'brutal-3d-hover': '2px 2px 0px 0px #1a8f1a',
+                'input-shadow': '0 2px 10px rgba(0,0,0,0.03)'
+              }
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                background-color: #ffffff;
+                color: #0a1a0f;
+            }
+        }
+        .brutal-3d-button {
+            background-color: #2bee2b;
+            border: 2px solid #1a8f1a;
+            box-shadow: 4px 4px 0px 0px #1a8f1a;
+            transition: all 0.1s ease-in-out;
+        }
+        .brutal-3d-button:active {
+            box-shadow: 0px 0px 0px 0px #1a8f1a;
+            transform: translate(4px, 4px);
+        }
+        .input-focus-effect:focus {
+            border-color: #2bee2b;
+            box-shadow: 0 0 0 4px rgba(43, 238, 43, 0.1);
+            outline: none;
+        }
+        .modern-brutalism-text {
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="bg-background-white text-text-dark antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+<div class="hidden md:block md:w-1/2 relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="High contrast Indian Rajasthan archway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcv1R-iIYWomG0ZAoOHS2LbJkYuSjIEqjlkBAzPdPMMUZYLoS7jAYE1V8UNXQHAhf41h12yQMjFvKBEOGfXGxB1yUYpBhLiIqNHsRU_LHgIF3ujZ1e1fMFGls8UkHcY6GHtBtoQ-RaAvAVirhW84mQYPzMsMN5cf1BxXdzTlo-kU6yc-P8zKwHOLT76x6TcMHPMWD0K1Jnj9cZ97M7y17aG-2BVhH8OI0teiZ9KLp5CVYozDYxWdRipdIC8l0K3vbL-Dq7qqhLHHI"/>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-tr from-white/40 to-transparent"></div>
+<div class="absolute top-12 left-12 z-20">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary border-2 border-primary-dark rounded flex items-center justify-center text-text-dark">
+<span class="material-icons font-bold">explore</span>
+</div>
+<span class="text-xl font-extrabold tracking-tighter uppercase text-text-dark">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+</div>
+<div class="absolute bottom-12 left-12 right-12 z-20">
+<h2 class="text-4xl font-extrabold text-white modern-brutalism-text leading-tight drop-shadow-lg">
+                    Witness the <br/><span class="text-primary">Soul of Heritage</span>
+</h2>
+</div>
+</div>
+<div class="w-full md:w-1/2 flex items-center justify-center p-8 md:p-16 lg:p-24 bg-white">
+<div class="w-full max-w-md">
+<div class="md:hidden flex items-center gap-2 mb-12">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons text-sm font-bold">explore</span>
+</div>
+<span class="text-lg font-bold tracking-tighter uppercase">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<div class="mb-10">
+<h1 class="text-4xl md:text-5xl font-black text-text-dark modern-brutalism-text mb-2">Welcome Back</h1>
+<p class="text-gray-500 font-medium">Please enter your details to access your journey.</p>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block text-[10px] uppercase tracking-[0.2em] font-black text-primary-dark mb-2">Email Address</label>
+<input class="w-full px-5 py-4 bg-white border border-gray-100 rounded-xl shadow-soft input-focus-effect transition-all text-sm font-medium placeholder:text-gray-300" placeholder="name@example.com" type="email"/>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block text-[10px] uppercase tracking-[0.2em] font-black text-primary-dark">Password</label>
+<a class="text-[10px] uppercase tracking-widest font-bold text-gray-400 hover:text-primary-dark transition-colors" href="#">Forgot Password?</a>
+</div>
+<input class="w-full px-5 py-4 bg-white border border-gray-100 rounded-xl shadow-soft input-focus-effect transition-all text-sm font-medium placeholder:text-gray-300" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex items-center gap-3 py-2">
+<input class="w-4 h-4 rounded border-gray-200 text-primary-dark focus:ring-primary/20" id="remember" type="checkbox"/>
+<label class="text-xs font-bold text-gray-500 uppercase tracking-wider select-none" for="remember">Keep me signed in</label>
+</div>
+<button class="brutal-3d-button w-full py-4 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 mt-4" type="submit">
+                        Sign In <span class="material-icons text-lg">arrow_forward</span>
+</button>
+</form>
+<div class="relative my-10">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-100"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase font-black tracking-widest">
+<span class="bg-white px-4 text-gray-400">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<button class="flex items-center justify-center gap-3 w-full py-4 px-6 border-2 border-gray-100 rounded-xl hover:border-gray-200 hover:bg-gray-50 transition-all font-bold text-sm">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs2R8Mk6c496NZZrXg0CpDiKSzG9rMW6V5RjWeIAWDaRtqN14R80xzy0WmyfXfCQrmRJYxa5LEte9pF9IWm2UxgL_rNDpdiOCkbUn7CtKhOxuZsPer0jRvPyPviMwpx1ENULtqao6msWaK5crcLIyndTh0dSi1lnCC0st9FsOruiMO2K-5GZDY7RFMd5nVknwonJIIHdkRjLhZVWt2qjXBJ_NNH-iWWEGdYXx37zJaJFcYosy3gDWej94awjPejuNLO1ojzJzUppQ"/>
+                        Sign in with Google
+                    </button>
+<button class="flex items-center justify-center gap-3 w-full py-4 px-6 border-2 border-gray-100 rounded-xl hover:border-text-dark hover:bg-text-dark hover:text-white transition-all font-bold text-sm">
+<span class="material-symbols-outlined text-xl">fingerprint</span>
+                        Blockchain ID Login
+                    </button>
+</div>
+<p class="mt-12 text-center text-sm font-medium text-gray-500">
+    Don't have an account? 
+    <a class="text-primary-dark font-black hover:underline underline-offset-4 ml-1" href="signup.html">Sign Up</a>
+</p>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 flex gap-6 text-[10px] uppercase font-black tracking-widest text-gray-400">
+<a class="hover:text-primary-dark transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary-dark transition-colors" href="#">Terms</a>
+<a class="hover:text-primary-dark transition-colors" href="#">Help</a>
+</div>
+
+</body></html>

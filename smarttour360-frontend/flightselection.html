@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartTour360 | Flight Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2bee2b",
+                "primary-dark": "#1a8f1a",
+                "background-white": "#fcfdfc",
+                "text-dark": "#0a1a0f",
+                "emerald-accent": "#10b981",
+              },
+              fontFamily: {
+                "sans": ["Plus Jakarta Sans", "sans-serif"],
+                "display": ["Plus Jakarta Sans", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+              boxShadow: {
+                'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -3px rgba(0, 0, 0, 0.03)',
+                'brutal-3d': '4px 4px 0px 0px #1a8f1a',
+                'brutal-3d-hover': '2px 2px 0px 0px #1a8f1a',
+              }
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                background-color: #f9faf9;
+                color: #0a1a0f;
+                scroll-behavior: smooth;
+            }
+        }
+        .white-panel {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .brutal-3d-button {
+            background-color: #2bee2b;
+            border: 2px solid #1a8f1a;
+            box-shadow: 4px 4px 0px 0px #1a8f1a;
+            transition: all 0.1s ease-in-out;
+        }
+        .brutal-3d-button:active {
+            box-shadow: 0px 0px 0px 0px #1a8f1a;
+            transform: translate(4px, 4px);
+        }
+        .filter-section {
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #1a8f1a;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .nav-link-active {
+            border-bottom: 3px solid #1a8f1a;
+            color: #1a8f1a;
+        }#calendar-toggle:checked ~ #calendar-popover {
+            display: block;
+        }
+        #calendar-toggle:not(:checked) ~ #calendar-popover {
+            display: none;
+        }#calendar-toggle:checked ~ #calendar-overlay {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background-white text-text-dark">
+<nav class="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 py-4 md:px-12 backdrop-blur-md bg-white/90 border-b border-gray-100">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons font-bold">explore</span>
+</div>
+<span class="text-xl font-extrabold tracking-tighter uppercase">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<div class="hidden md:flex items-center gap-8 text-xs font-black uppercase tracking-widest">
+<a class="hover:text-primary-dark transition-colors" href="#">Heritage</a>
+<a class="hover:text-primary-dark transition-colors" href="#">Destinations</a>
+<a class="hover:text-primary-dark transition-colors" href="#">Offers</a>
+<a class="hover:text-primary-dark transition-colors" href="#">About Us</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-5 py-2 text-sm font-bold uppercase border-2 border-text-dark rounded hover:bg-text-dark hover:text-white transition-all">Sign In</button>
+</div>
+</nav>
+<div class="mt-[73px] bg-white border-b border-gray-200 py-3 px-6 md:px-12 sticky top-[73px] z-[90] shadow-sm">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4 md:gap-8">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-gray-800">New Delhi</span>
+<span class="material-icons text-primary-dark text-sm">east</span>
+<span class="text-sm font-bold text-gray-800">Udaipur</span>
+</div>
+<div class="h-4 w-[1px] bg-gray-300"></div>
+<div class="relative">
+<input class="hidden peer" id="calendar-toggle" type="checkbox"/>
+<label class="hidden fixed inset-0 z-[105] cursor-default bg-transparent" for="calendar-toggle" id="calendar-overlay"></label>
+<label class="flex items-center gap-2 cursor-pointer group z-[106] relative" for="calendar-toggle">
+<span class="material-icons text-primary-dark text-sm">calendar_month</span>
+<span class="text-xs font-bold uppercase tracking-tight text-gray-600">Oct 24, 2024</span>
+</label>
+<div class="absolute top-full left-0 mt-4 w-64 bg-white border-2 border-text-dark rounded shadow-brutal-3d p-4 z-[110]" id="calendar-popover">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-black uppercase tracking-widest">October 2024</span>
+<div class="flex gap-2">
+<span class="material-icons text-xs cursor-pointer hover:text-primary-dark">chevron_left</span>
+<span class="material-icons text-xs cursor-pointer hover:text-primary-dark">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center mb-2">
+<span class="text-[8px] font-black text-gray-400 uppercase">Su</span>
+<span class="text-[8px] font-black text-gray-400 uppercase">Mo</span>
+<span class="text-[8px] font-black text-gray-400 uppercase">Tu</span>
+<span class="text-[8px] font-black text-gray-400 uppercase">We</span>
+<span class="text-[8px] font-black text-gray-400 uppercase">Th</span>
+<span class="text-[8px] font-black text-gray-400 uppercase">Fr</span>
+<span class="text-[8px] font-black text-gray-400 uppercase">Sa</span>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<span class="text-[10px] font-bold text-gray-300 p-1">29</span>
+<span class="text-[10px] font-bold text-gray-300 p-1">30</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">1</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">2</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">3</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">4</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">5</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">6</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">7</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">8</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">9</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">10</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">11</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">12</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">13</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">14</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">15</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">16</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">17</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">18</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">19</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">20</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">21</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">22</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">23</span>
+<span class="text-[10px] font-black bg-primary border border-primary-dark p-1 cursor-pointer">24</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">25</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">26</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">27</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">28</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">29</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">30</span>
+<span class="text-[10px] font-bold text-gray-800 p-1 hover:bg-gray-100 cursor-pointer">31</span>
+<span class="text-[10px] font-bold text-gray-300 p-1">1</span>
+<span class="text-[10px] font-bold text-gray-300 p-1">2</span>
+</div>
+</div>
+</div>
+<div class="h-4 w-[1px] bg-gray-300 hidden md:block"></div>
+<div class="hidden md:flex items-center gap-2">
+<span class="material-icons text-gray-400 text-sm">person</span>
+<span class="text-xs font-bold uppercase tracking-tight text-gray-600">1 Guest</span>
+</div>
+<div class="h-4 w-[1px] bg-gray-300 hidden lg:block"></div>
+<div class="hidden lg:flex items-center gap-2">
+<span class="material-icons text-primary-dark text-sm">flight</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-primary-dark">Flights Only</span>
+</div>
+</div>
+<button class="px-4 py-1.5 border border-primary-dark text-primary-dark text-[10px] font-black uppercase tracking-widest rounded hover:bg-primary/10 transition-colors">
+            Modify Search
+        </button>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 py-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+<aside class="md:col-span-3 space-y-6">
+<div class="white-panel rounded-xl p-6 shadow-soft">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-black uppercase tracking-widest text-sm text-text-dark">Filter &amp; Safety</h3>
+<button class="text-[10px] font-bold text-primary-dark uppercase">Reset</button>
+</div>
+<div class="filter-section">
+<p class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">Price Range</p>
+<input class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-dark custom-range" max="25000" min="1000" type="range"/>
+<div class="flex justify-between mt-2 text-[10px] font-bold text-gray-500 uppercase">
+<span>₹1,000</span>
+<span>₹25,000+</span>
+</div>
+</div>
+<div class="filter-section">
+<p class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">Safety Rating</p>
+<div class="space-y-3">
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-2 border-gray-300 rounded text-primary-dark focus:ring-primary" type="checkbox"/>
+<span class="text-xs font-bold text-gray-600">Green Flag</span>
+</div>
+<span class="material-icons text-emerald-500 text-sm">verified</span>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 border-2 border-gray-300 rounded text-primary-dark focus:ring-primary" type="checkbox"/>
+<span class="text-xs font-bold text-gray-600">Yellow Flag</span>
+</div>
+<span class="material-icons text-yellow-500 text-sm">warning</span>
+</label>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">Sustainability</p>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-dark"></div>
+</div>
+<span class="text-xs font-bold text-gray-600">Eco-Verified</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-dark"></div>
+</div>
+<span class="text-xs font-bold text-gray-600">Low Carbon Only</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<main class="md:col-span-9">
+<div class="flex items-center bg-white border border-gray-200 rounded-xl mb-6 p-1">
+<button class="flex-1 py-3 text-[10px] font-black uppercase tracking-widest nav-link-active">Cheapest</button>
+<button class="flex-1 py-3 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-text-dark">Fastest</button>
+<button class="flex-1 py-3 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-text-dark">Safest</button>
+<button class="flex-1 py-3 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-text-dark">Recommended</button>
+</div>
+<div class="space-y-4">
+<div class="white-panel rounded-xl p-6 transition-all hover:shadow-lg flex flex-col md:flex-row items-center gap-6 relative group">
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-full md:w-32">
+<div class="w-12 h-12 bg-gray-50 rounded-full border border-gray-100 flex items-center justify-center p-2">
+<img alt="IndiGo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5PYEXTXTrcdRyoosFdtcGX4_yleBbRL3nPSnKObighzOnNm6p1XHTy0s2Iw7qGuUtkdVwQp7uPRXnESMLOUyyiDDwbHO8A40iCyuvCqHTXBOhrWyb-RIQ0YImbQkGGrHk16E_AokxLK84BD7K14mf1Sold2BYIFcvpCAjAzwWW5Fv_z1Fp9ilb1z-ob3wy_TkZGg_WOYea3XjL-t6EXfZUnD3ZkXlUT6TNWVGTKDuGQM2nHTVVMjcuPKOTLhpyNIlTlSd50cSZww"/>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-black uppercase text-gray-800">IndiGo</p>
+<p class="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">6E-2342</p>
+</div>
+</div>
+<div class="flex-grow grid grid-cols-2 md:grid-cols-3 gap-8 w-full">
+<div>
+<p class="text-xl font-black text-text-dark">06:15</p>
+<p class="text-[10px] font-bold uppercase text-gray-400">DEL • Delhi</p>
+</div>
+<div class="flex flex-col items-center">
+<p class="text-[10px] font-black text-gray-400 uppercase tracking-tighter">01h 25m</p>
+<div class="w-full h-[2px] bg-gray-100 relative my-2">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary-dark"></div>
+</div>
+<p class="text-[10px] font-bold text-emerald-accent uppercase">Non-stop</p>
+</div>
+<div class="text-right">
+<p class="text-xl font-black text-text-dark">07:40</p>
+<p class="text-[10px] font-bold uppercase text-gray-400">UDR • Udaipur</p>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-3 w-full md:w-48 pt-6 md:pt-0 border-t md:border-t-0 md:border-l border-gray-100 md:pl-8">
+<div class="flex flex-col items-end">
+<span class="text-2xl font-black text-emerald-accent">₹4,890</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="bg-primary/20 text-primary-dark text-[9px] font-black px-2 py-0.5 rounded uppercase">Zero Convenience Fee</span>
+</div>
+</div>
+<button class="brutal-3d-button w-full py-2.5 rounded-lg font-black uppercase tracking-widest text-[10px] mt-2">
+                        Book Now
+                    </button>
+<a class="text-[10px] font-bold text-primary-dark hover:underline flex items-center gap-1 group/link" href="#">
+                        Safety Insight <span class="material-icons text-xs group-hover/link:translate-x-1 transition-transform">info</span>
+</a>
+</div>
+</div>
+<div class="white-panel rounded-xl p-6 transition-all hover:shadow-lg flex flex-col md:flex-row items-center gap-6 relative group">
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-full md:w-32">
+<div class="w-12 h-12 bg-gray-50 rounded-full border border-gray-100 flex items-center justify-center p-2">
+<img alt="Air India" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs3x2i0RB8QiKdBIfRT1o8peHbjMW3UWB76CiORqmDDdnikW8zt6VZEBetGeokItL8ok8S1IDArKODMr8S8nf7A6v_dGpUXhnIQ9kRVrY7HHDJIaQSjRkGVQ6jriM-Ea_balD8RpGbHwvDffjCr01jyLugYJ_tGNgYBxsoH-T1TLx1kcR-MvungGrE2hkF0FGWbklLE3XZKJ11MDu0DowYX37QceTqYER6STAm969lP0bsePOBs6YOmnvPHEJD-icKC_nfuSuWbqw"/>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-black uppercase text-gray-800">Air India</p>
+<p class="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">AI-471</p>
+</div>
+</div>
+<div class="flex-grow grid grid-cols-2 md:grid-cols-3 gap-8 w-full">
+<div>
+<p class="text-xl font-black text-text-dark">13:10</p>
+<p class="text-[10px] font-bold uppercase text-gray-400">DEL • Delhi</p>
+</div>
+<div class="flex flex-col items-center">
+<p class="text-[10px] font-black text-gray-400 uppercase tracking-tighter">01h 35m</p>
+<div class="w-full h-[2px] bg-gray-100 relative my-2">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary-dark"></div>
+</div>
+<p class="text-[10px] font-bold text-emerald-accent uppercase">Non-stop</p>
+</div>
+<div class="text-right">
+<p class="text-xl font-black text-text-dark">14:45</p>
+<p class="text-[10px] font-bold uppercase text-gray-400">UDR • Udaipur</p>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-3 w-full md:w-48 pt-6 md:pt-0 border-t md:border-t-0 md:border-l border-gray-100 md:pl-8">
+<div class="flex flex-col items-end">
+<span class="text-2xl font-black text-emerald-accent">₹5,240</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="bg-primary/20 text-primary-dark text-[9px] font-black px-2 py-0.5 rounded uppercase">Zero Convenience Fee</span>
+</div>
+</div>
+<button class="brutal-3d-button w-full py-2.5 rounded-lg font-black uppercase tracking-widest text-[10px] mt-2">
+                        Book Now
+                    </button>
+<a class="text-[10px] font-bold text-primary-dark hover:underline flex items-center gap-1 group/link" href="#">
+                        Safety Insight <span class="material-icons text-xs group-hover/link:translate-x-1 transition-transform">info</span>
+</a>
+</div>
+</div>
+<div class="white-panel rounded-xl p-6 transition-all hover:shadow-lg flex flex-col md:flex-row items-center gap-6 relative group">
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-full md:w-32">
+<div class="w-12 h-12 bg-gray-50 rounded-full border border-gray-100 flex items-center justify-center p-2">
+<img alt="Vistara" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPZ7dGwVVLjoB07biGquyBxFRg7f8viidQDAilmviHWq4dKwcLmAbtkOl2vMcef7N0TovCxt8Gq5FmyP3zOKwbmibJAWMg2ishRgy9uTiXEWmcDsYLPLGu2U0nRlOWGXUnzrGrZjuUQohUCpyhd-SH3JQqcZPCEL4lJcPCe6_IqGV0XUpaCmpWUZvE0rCbHw6GJO289BdUAdBg7Dd53CzhUeydY3AtgBJHO4Yhfg801DbAoONK1kTIbr0-c3zm_Rij48PKxNZbvho"/>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-black uppercase text-gray-800">Vistara</p>
+<p class="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">UK-627</p>
+</div>
+</div>
+<div class="flex-grow grid grid-cols-2 md:grid-cols-3 gap-8 w-full">
+<div>
+<p class="text-xl font-black text-text-dark">19:30</p>
+<p class="text-[10px] font-bold uppercase text-gray-400">DEL • Delhi</p>
+</div>
+<div class="flex flex-col items-center">
+<p class="text-[10px] font-black text-gray-400 uppercase tracking-tighter">01h 30m</p>
+<div class="w-full h-[2px] bg-gray-100 relative my-2">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary-dark"></div>
+</div>
+<p class="text-[10px] font-bold text-emerald-accent uppercase">Non-stop</p>
+</div>
+<div class="text-right">
+<p class="text-xl font-black text-text-dark">21:00</p>
+<p class="text-[10px] font-bold uppercase text-gray-400">UDR • Udaipur</p>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-3 w-full md:w-48 pt-6 md:pt-0 border-t md:border-t-0 md:border-l border-gray-100 md:pl-8">
+<div class="flex flex-col items-end">
+<span class="text-2xl font-black text-emerald-accent">₹6,700</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="bg-primary/20 text-primary-dark text-[9px] font-black px-2 py-0.5 rounded uppercase">Zero Convenience Fee</span>
+</div>
+</div>
+<button class="brutal-3d-button w-full py-2.5 rounded-lg font-black uppercase tracking-widest text-[10px] mt-2">
+                        Book Now
+                    </button>
+<a class="text-[10px] font-bold text-primary-dark hover:underline flex items-center gap-1 group/link" href="#">
+                        Safety Insight <span class="material-icons text-xs group-hover/link:translate-x-1 transition-transform">info</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+<a class="fixed bottom-8 right-8 z-[100] w-14 h-14 bg-primary text-text-dark flex items-center justify-center border-2 border-primary-dark shadow-[4px_4px_0px_0px_#1a8f1a] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#1a8f1a] transition-all" href="#">
+<span class="material-icons text-2xl">arrow_upward</span>
+</a>
+<footer class="bg-gray-50 border-t border-gray-100 py-12 px-6 text-center mt-12">
+<div class="flex items-center justify-center gap-2 mb-6">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons text-sm font-bold">explore</span>
+</div>
+<span class="text-lg font-bold tracking-tighter uppercase text-text-dark">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest">© 2024 SmartTour360 India. All rights reserved.</p>
+</footer>
+
+</body></html>

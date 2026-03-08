@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active SmartBot 360 Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2bee2b",
+                "primary-dark": "#1a8f1a",
+                "background-white": "#ffffff",
+                "text-dark": "#0a1a0f",
+              },
+              fontFamily: {
+                "sans": ["Plus Jakarta Sans", "sans-serif"],
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+              boxShadow: {
+                'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -3px rgba(0, 0, 0, 0.03)',
+                'brutal-3d': '4px 4px 0px 0px #1a8f1a',
+                'brutal-3d-hover': '2px 2px 0px 0px #1a8f1a',
+              }
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                background-color: #ffffff;
+                color: #0a1a0f;
+            }
+        }
+        .brutal-3d-button {
+            background-color: #2bee2b;
+            border: 2px solid #1a8f1a;
+            box-shadow: 4px 4px 0px 0px #1a8f1a;
+            transition: all 0.1s ease-in-out;
+        }
+        .brutal-3d-button:active {
+            box-shadow: 0px 0px 0px 0px #1a8f1a;
+            transform: translate(4px, 4px);
+        }
+        .white-panel {
+            @apply bg-white border-2 border-gray-100 p-6 rounded-xl;
+            box-shadow: 6px 6px 0px 0px rgba(243, 244, 246, 1);
+        }
+        .form-input-brutal {
+            @apply w-full bg-white border-2 border-gray-200 px-4 py-3 font-semibold focus:border-primary-dark focus:ring-0 transition-all rounded-lg outline-none;
+        }
+        .faq-card {
+            @apply bg-white border-2 border-gray-100 p-6 transition-all cursor-pointer;
+            box-shadow: 4px 4px 0px 0px #f3f4f6;
+        }
+        .faq-card:hover {
+            @apply border-primary-dark;
+            box-shadow: 4px 4px 0px 0px #1a8f1a;
+        }
+    </style>
+</head>
+<body class="bg-background-white text-text-dark min-h-screen">
+<nav class="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 py-4 md:px-12 bg-white/70 backdrop-blur-lg border-b border-gray-100">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons font-bold">explore</span>
+</div>
+<span class="text-xl font-extrabold tracking-tighter uppercase">SmartTour<span class="text-primary-dark">360</span></span>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-xs font-black uppercase tracking-widest hover:text-primary-dark transition-colors flex items-center gap-2" href="home.html">
+<span class="material-icons text-sm">arrow_back</span>
+                Back to Home
+            </a>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<section class="max-w-4xl mx-auto px-6 text-center mb-20">
+<h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8">
+                How can we <br/><span class="text-primary-dark">help?</span>
+</h1>
+<div class="relative max-w-2xl mx-auto">
+<input class="w-full bg-white border-2 border-text-dark px-6 py-5 rounded-full text-lg font-bold shadow-[6px_6px_0px_0px_rgba(10,26,15,1)] focus:ring-0 focus:outline-none placeholder:text-gray-400" placeholder="Search for topics or questions..." type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary rounded-full flex items-center justify-center border-2 border-text-dark">
+<span class="material-icons font-bold">search</span>
+</button>
+</div>
+</section>
+<section class="max-w-6xl mx-auto px-6 mb-24">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-black uppercase tracking-tight">Popular Questions</h2>
+<div class="h-[2px] flex-grow mx-6 bg-gray-100"></div>
+<a class="text-xs font-black uppercase tracking-widest text-primary-dark hover:underline" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="faq-card rounded-2xl md:col-span-2">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-primary/10 text-primary-dark text-[10px] font-black uppercase tracking-widest rounded-full">Safety</span>
+<span class="material-symbols-outlined text-gray-300">expand_more</span>
+</div>
+<h3 class="text-xl font-extrabold uppercase tracking-tight leading-tight">How do I verify a Green Flag hotel?</h3>
+<p class="mt-4 text-gray-500 font-medium leading-relaxed">Simply look for the pulsing green beacon icon on the hotel's profile page. This indicates a verified real-time audit of their sustainability protocols.</p>
+</div>
+<div class="faq-card rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-primary/10 text-primary-dark text-[10px] font-black uppercase tracking-widest rounded-full">Security</span>
+<span class="material-symbols-outlined text-gray-300">expand_more</span>
+</div>
+<h3 class="text-xl font-extrabold uppercase tracking-tight leading-tight">What is Blockchain ID login?</h3>
+</div>
+<div class="faq-card rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-primary/10 text-primary-dark text-[10px] font-black uppercase tracking-widest rounded-full">Rewards</span>
+<span class="material-symbols-outlined text-gray-300">expand_more</span>
+</div>
+<h3 class="text-xl font-extrabold uppercase tracking-tight leading-tight">How to get the first-trip discount?</h3>
+</div>
+<div class="faq-card rounded-2xl md:col-span-2">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-primary/10 text-primary-dark text-[10px] font-black uppercase tracking-widest rounded-full">Payments</span>
+<span class="material-symbols-outlined text-gray-300">expand_more</span>
+</div>
+<h3 class="text-xl font-extrabold uppercase tracking-tight leading-tight">Can I pay using decentralized assets?</h3>
+</div>
+</div>
+</section>
+<section class="max-w-6xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="white-panel">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-black text-white flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined">alternate_email</span>
+</div>
+<div>
+<h3 class="text-2xl font-black uppercase tracking-tight">Email Support</h3>
+<p class="text-sm font-bold text-gray-400">Response time: ~2 hours</p>
+</div>
+</div>
+<form class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-gray-400 mb-1 block">Subject</label>
+<input class="form-input-brutal" placeholder="Issue category" type="text"/>
+</div>
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-gray-400 mb-1 block">Booking ID</label>
+<input class="form-input-brutal" placeholder="#ST360-XXXX" type="text"/>
+</div>
+</div>
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-gray-400 mb-1 block">Message</label>
+<textarea class="form-input-brutal resize-none" placeholder="How can we assist you today?" rows="4"></textarea>
+</div>
+<button class="brutal-3d-button w-full py-4 rounded-lg font-black uppercase tracking-widest flex items-center justify-center gap-2" type="button">
+                            Send Message
+                            <span class="material-icons">send</span>
+</button>
+</form>
+</div>
+<div class="white-panel bg-primary/5 border-dashed border-primary/30 flex flex-col justify-between h-full">
+<div>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-primary text-text-dark flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h3 class="text-2xl font-black uppercase tracking-tight">SmartBot 360</h3>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 bg-primary-dark rounded-full animate-pulse"></div>
+<p class="text-sm font-bold text-primary-dark">Active Support</p>
+</div>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="bg-white p-4 rounded-xl border-2 border-gray-100 max-w-[85%] shadow-sm">
+<p class="text-sm font-bold">Hello! I'm your SmartTour360 AI guide. Need help with real-time transit or booking verification?</p>
+</div>
+<div class="bg-primary/20 p-4 rounded-xl border-2 border-primary/20 max-w-[85%] ml-auto shadow-sm">
+<p class="text-sm font-bold">I need to check my Green Flag status.</p>
+</div>
+<div class="bg-white p-4 rounded-xl border-2 border-gray-100 max-w-[85%] shadow-sm">
+<p class="text-sm font-bold">I can help with that! Please provide your Booking ID or the name of the hotel you are inquiring about.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<div class="flex gap-2">
+<div class="relative flex-grow">
+<input class="w-full bg-white border-2 border-gray-200 px-4 py-3 pr-10 rounded-lg font-bold focus:border-primary-dark focus:ring-0 outline-none transition-all" placeholder="Type a message..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">attachment</span>
+</div>
+<button class="w-12 h-12 brutal-3d-button rounded-lg flex items-center justify-center">
+<span class="material-icons">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-white border-t border-gray-100 py-12 px-6">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-text-dark">
+<span class="material-icons text-sm">explore</span>
+</div>
+<span class="text-lg font-black uppercase tracking-tighter">SmartTour360</span>
+</div>
+<div class="flex gap-8">
+<a class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-primary-dark" href="#">Privacy</a>
+<a class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-primary-dark" href="#">Terms</a>
+<a class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-primary-dark" href="#">API</a>
+</div>
+<p class="text-gray-400 text-[10px] font-black uppercase tracking-[0.3em]">© 2024 Protocol V.2.0.4</p>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,41 @@
+{
+  "name": "smarttour360-backend-advanced",
+  "version": "3.0.0",
+  "description": "Advanced Ethical AI-Based Smart Tourism Ecosystem with ML, IoT, and Real-time Alerts",
+  "main": "serverAdvanced.js",
+  "scripts": {
+    "start": "node serverAdvanced.js",
+    "dev": "nodemon serverAdvanced.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "tourism",
+    "ai",
+    "machine-learning",
+    "blockchain",
+    "iot",
+    "smart-city",
+    "safety",
+    "sustainability"
+  ],
+  "author": "SmartTour360 Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "crypto-js": "^4.2.0",
+    "mongoose": "^8.0.0",
+    "redis": "^4.6.0",
+    "@tensorflow/tfjs-node": "^4.13.0",
+    "ws": "^8.14.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
